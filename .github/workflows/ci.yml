@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python scripts/check_release_version.py
@@ -25,7 +25,7 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           cache-suffix: test-${{ matrix.python-version }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - run: uv sync --all-extras
@@ -41,7 +41,7 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           cache-suffix: registry
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
@@ -70,7 +70,7 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           cache-suffix: integration-${{ matrix.metabase-version }}
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
@@ -94,7 +94,7 @@ jobs:
       - uses: astral-sh/setup-uv@v8.1.0
         with:
           cache-suffix: package
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: uv sync --all-extras
